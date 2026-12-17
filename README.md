@@ -58,7 +58,7 @@ Encender / abrir la app
 | 2. Configuración | Pantalla para escribir la dirección, validación, acceso oculto para cambiarla | ✅ Hecha y probada en Raspberry Pi 4 (pendiente de probar en Fire TV) |
 | 3. Robustez | Reintento cada 15 s si la página no carga, recarga si el WebView se cae, Atrás no cierra la app, aviso si el WebView es demasiado viejo | ✅ Hecha y probada en Raspberry Pi 4 (pendiente en Fire TV) |
 | 4. Arranque automático | Abrirse sola al encender el aparato | ✅ Hecha y probada en Raspberry Pi 4 (pendiente en Fire TV) |
-| 5. Entrega | Git (5.1), ícono y banner de marca (5.2), versión (5.3), APK firmada (5.4), descarga con R2 + código de Downloader (5.5), guía de instalación (5.6) | 🔄 En curso: 5.1 y 5.2 hechas |
+| 5. Entrega | Git (5.1), ícono y banner de marca (5.2), versión (5.3), APK firmada (5.4), descarga con R2 + código de Downloader (5.5), guía de instalación (5.6) | 🔄 En curso: 5.1–5.4 hechas (APK 1.0.0 firmada, probada en Pi y Fire TV). 5.5 pospuesta: por ahora la APK se reparte desde Google Drive. Falta 5.6 |
 
 ## 4. Requisitos
 
@@ -74,7 +74,7 @@ Encender / abrir la app
 
 | Aparato | Android real | WebView | Resultado |
 | --- | --- | --- | --- |
-| Fire TV Stick 4K (2.ª gen) | Fire OS 8.1 (Android 11) | Actual | ✅ Fase 1 funciona |
+| Fire TV Stick 4K (2.ª gen) | Fire OS 8.1 (Android 11) | Actual | ✅ APK release 1.0.0 instalada con Downloader (enlace de Google Drive) funciona |
 | Raspberry Pi 4 Model B (compilación tablet) | Android 16 | Actual | ✅ Fases 1 a 4 funcionan, incluido el arranque automático (con teclado: Enter = OK, tecla Menú = Menú) |
 | TV Box genérica "TVBOX" (dice Android 9) | **Android 7.0** (SDK 24) | **52** (2016) | ❌ WebView demasiado viejo para Next.js 16 |
 
@@ -234,7 +234,7 @@ La firma se configura en `app/build.gradle.kts`, que lee los datos de la llave d
 
 | Versión | versionCode | Fecha | Cambios |
 | --- | --- | --- | --- |
-| 1.0.0 | 1 | — | Primera versión: fases 1 a 4 + marca |
+| 1.0.0 | 1 | 2026-12-17 | Primera versión: fases 1 a 4 + marca |
 
 ## 8. Conectar un Fire TV por ADB
 
