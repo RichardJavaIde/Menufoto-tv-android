@@ -47,4 +47,5 @@ Toda la lógica del reproductor (diapositivas, ofertas, sin conexión, ETag, lat
 - Textos de interfaz en español.
 - Richard aprueba el plan antes de cualquier cambio de código.
 - Mantener `README.md` al día en cada fase (estado, decisiones, pruebas).
+- Firma release: `app/build.gradle.kts` lee `keystore.properties` (gitignored, con las contraseñas). **Nunca leer ni mostrar ese archivo**; la plantilla es `keystore.properties.example`. La llave está en `../llaves/menufoto-tv.jks`. Generar con `.\gradlew assembleRelease` y verificar con `apksigner` que diga `CN=MenuFoto`.
 - Usar `AppCompatButton` (no `Button`) para fondos propios; evitar atributos de API 26+ en layouts (`paddingHorizontal`, etc.) porque `minSdk` es 23.

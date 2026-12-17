@@ -185,6 +185,57 @@ En Android 9 o anterior no hace falta permiso: siempre aparece *Activado*.
 - [ ] Abrir la app desde el menú cuando ya está abierta → no se duplica.
 - [ ] Lo anterior sigue igual: la TV carga, pasan las diapositivas, funciona el acceso oculto.
 
+## 7.1 Publicar una versión (APK firmada)
+
+**La llave de firma** (`menufoto-tv.jks`) es lo más importante del proyecto después del código:
+
+- Android solo instala una actualización **encima** de la app si está firmada con **la misma llave**. Si la llave se pierde, cada cliente tendría que desinstalar la app y volver a configurar cada TV.
+- Ubicación: `C:\Users\r\Documents\MenuFoto\llaves\menufoto-tv.jks` (**fuera** del proyecto; además `.gitignore` bloquea `*.jks`).
+- Copia de seguridad en un segundo sitio (R2, USB o Google Drive) y contraseñas en un gestor de contraseñas.
+- La app que instala **Run ▶** va firmada con una llave de **depuración** distinta: para pasar de esa a la APK release (o al revés) hay que **desinstalar** primero (se pierden la dirección y el permiso de arranque).
+
+**Huella de la llave oficial** (dato público: sirve para comprobar que una APK es la auténtica). `apksigner verify --print-certs` debe mostrar:
+
+```
+Signer #1 certificate DN: C=DO, O=DevFitt, CN=MenuFoto
+Signer #1 certificate SHA-256 digest: bd9682a328f504e2ba68089f775ff260901ef7d1cf72f1072f3988d40f2145d9
+```
+
+**Configurar la firma (una sola vez por PC):**
+
+La firma se configura en `app/build.gradle.kts`, que lee los datos de la llave del archivo **`keystore.properties`** en la raíz del proyecto. Ese archivo tiene las contraseñas, así que **no va a git** (está en `.gitignore`).
+
+1. Copiar `keystore.properties.example` como `keystore.properties`.
+2. Escribir en la copia las contraseñas reales (ruta con `/`; si una contraseña tiene `\`, escribirla doble `\\`).
+3. Si no existe `keystore.properties`, el proyecto compila igual para **Run ▶**, pero la APK release sale sin firmar (`app-release-unsigned.apk`).
+
+> No se usa el asistente *Generate Signed App Bundle or APK*: en esta versión de Android Studio no deja seleccionar la variante (error "Please select the build variants to build and sign").
+
+**Pasos para cada versión nueva:**
+
+1. En `app/build.gradle.kts`, **subir `versionCode`** (1 → 2 → 3…) y actualizar `versionName` (p. ej. `1.0.0` → `1.0.1` para arreglos, `1.1.0` para funciones nuevas).
+2. Generar la APK firmada, de una de estas dos formas:
+   - Android Studio: **Build → Generate App Bundles or APKs → Generate APKs** (con la variante *release* activa en el panel *Build Variants*), o
+   - PowerShell, en la carpeta del proyecto: `.\gradlew assembleRelease`
+3. La APK queda en `app\build\outputs\apk\release\app-release.apk` (git la ignora).
+   - Si el archivo se llama `app-release-unsigned.apk`, falta `keystore.properties` (ver abajo).
+   - Comprobar con qué llave está firmada (debe decir `CN=MenuFoto`, **no** `CN=Android Debug`):
+     ```powershell
+     $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+     $bt = Get-ChildItem "$env:LOCALAPPDATA\Android\Sdk\build-tools" -Directory | Sort-Object Name -Descending | Select-Object -First 1
+     & "$($bt.FullName)\apksigner.bat" verify --print-certs app\build\outputs\apk\release\app-release.apk
+     ```
+4. **Probar la APK release** antes de repartirla: la versión release optimiza el código (R8) y puede comportarse distinto. Instalar con:
+   ```powershell
+   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -s <IP:PUERTO> install -r app\build\outputs\apk\release\app-release.apk
+   ```
+   y repetir lo esencial: carga la TV, configuración, acceso oculto, arranque automático.
+5. Commit + etiqueta de git (`git tag v1.0.0` y `git push --tags`), y subir la APK a la dirección de descarga (sección 5.5, pendiente).
+
+| Versión | versionCode | Fecha | Cambios |
+| --- | --- | --- | --- |
+| 1.0.0 | 1 | — | Primera versión: fases 1 a 4 + marca |
+
 ## 8. Conectar un Fire TV por ADB
 
 ADB (*Android Debug Bridge*) permite instalar y controlar la app desde la PC por Wi-Fi.

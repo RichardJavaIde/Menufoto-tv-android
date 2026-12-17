@@ -2,12 +2,12 @@
 <project version="4">
   <component name="deploymentTargetSelector">
     <selectionStates>
-      <SelectionState runConfigName="app">
+      <SelectionState runConfigName="MenuFoto">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-12-17T15:34:15.343451400Z">
+        <DropdownSelection timestamp="2026-12-17T16:28:04.834950900Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="PhysicalDevice" identifier="serial=143550270c8e3c000000" />
+              <DeviceId pluginId="LocalEmulator" identifier="path=C:\Users\r\.android\avd\Medium_Phone.avd" />
             </handle>
           </Target>
         </DropdownSelection>
