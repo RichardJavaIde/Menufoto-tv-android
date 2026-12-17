@@ -32,7 +32,8 @@ Toda la lógica del reproductor (diapositivas, ofertas, sin conexión, ETag, lat
 | `app/src/main/res/layout/activity_main.xml` | Solo el WebView |
 | `app/src/main/res/layout/activity_setup.xml` | Diseño de la configuración |
 | `app/src/main/res/drawable/{button_tv,input_tv}.xml`, `res/color/button_tv_text.xml` | Resaltado de foco para el control remoto |
-| `app/src/main/res/drawable/banner.xml` | Banner provisional 320×180 (Android TV) |
+| `app/src/main/res/drawable-xhdpi/banner.png` | Banner 320×180 (Android TV / Fire TV), generado desde `marca/` |
+| `marca/` | Logo original, `icono-1024.png` (fuente para Image Asset Studio, fondo `#F8FBFD`) y `banner-320x180.png` |
 | `app/src/main/res/values*/themes.xml` | Tema sin barra con fondo negro |
 
 ## 4. Probar

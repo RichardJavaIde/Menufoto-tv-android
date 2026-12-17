@@ -58,7 +58,7 @@ Encender / abrir la app
 | 2. Configuración | Pantalla para escribir la dirección, validación, acceso oculto para cambiarla | ✅ Hecha y probada en Raspberry Pi 4 (pendiente de probar en Fire TV) |
 | 3. Robustez | Reintento cada 15 s si la página no carga, recarga si el WebView se cae, Atrás no cierra la app, aviso si el WebView es demasiado viejo | ✅ Hecha y probada en Raspberry Pi 4 (pendiente en Fire TV) |
 | 4. Arranque automático | Abrirse sola al encender el aparato | ✅ Hecha y probada en Raspberry Pi 4 (pendiente en Fire TV) |
-| 5. Entrega | Ícono y banner de marca, APK firmada, descarga desde el servidor, guía de instalación | ⏳ Pendiente |
+| 5. Entrega | Git (5.1), ícono y banner de marca (5.2), versión (5.3), APK firmada (5.4), descarga con R2 + código de Downloader (5.5), guía de instalación (5.6) | 🔄 En curso: 5.1 y 5.2 hechas |
 
 ## 4. Requisitos
 
@@ -218,6 +218,7 @@ Cuando el Fire TV está conectado, aparece en la lista de dispositivos de Androi
 menufoto-tv-android/
 ├── README.md                  ← este archivo
 ├── CLAUDE.md                  ← memoria del proyecto para Claude Code
+├── marca/                    ← logo original, ícono 1024×1024 y banner 320×180 (fuentes de la marca)
 └── app/src/main/
     ├── AndroidManifest.xml    ← permisos, lanzadores TV/Android, pantallas registradas
     ├── java/menufoto/tv/
@@ -230,7 +231,7 @@ menufoto-tv-android/
         │   ├── activity_main.xml   ← solo el WebView
         │   └── activity_setup.xml  ← diseño de la configuración
         ├── drawable/
-        │   ├── banner.xml          ← banner 320×180 para Android TV (provisional)
+        │   ├── (drawable-xhdpi/banner.png ← banner 320×180 de Android TV y Fire TV)
         │   ├── button_tv.xml       ← fondo de botón con resaltado de foco
         │   └── input_tv.xml        ← fondo del campo de texto con resaltado de foco
         ├── color/button_tv_text.xml ← color del texto del botón según foco
