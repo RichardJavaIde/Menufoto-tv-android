@@ -2,4 +2,6 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- Fondo del ícono: el mismo gris casi blanco del logo (marca/icono-1024.png) -->
+    <color name="ic_launcher_background">#FFF8FBFD</color>
 </resources>
