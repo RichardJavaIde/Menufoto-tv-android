@@ -23,6 +23,8 @@ Funciona en **Fire TV**, **Android TV** y **cualquier aparato Android** (cajas T
 
 ---
 
+> **Guías de instalación:** [para el cliente](INSTALACION-CLIENTE.md) · [para el técnico](INSTALACION-TECNICO.md)
+
 ## 1. Por qué existe esta app
 
 Antes, la pantalla de TV se abría con el navegador de la app **Downloader** en el Fire TV. Ese navegador dibuja un **puntero rojo (círculo)** encima de la página para poder moverse con el control remoto. El puntero lo dibuja la propia app Downloader, por encima de la página web, así que **la página no puede ocultarlo** (el `cursor-none` de la app web solo funciona en navegadores de PC).
@@ -58,7 +60,7 @@ Encender / abrir la app
 | 2. Configuración | Pantalla para escribir la dirección, validación, acceso oculto para cambiarla | ✅ Hecha y probada en Raspberry Pi 4 (pendiente de probar en Fire TV) |
 | 3. Robustez | Reintento cada 15 s si la página no carga, recarga si el WebView se cae, Atrás no cierra la app, aviso si el WebView es demasiado viejo | ✅ Hecha y probada en Raspberry Pi 4 (pendiente en Fire TV) |
 | 4. Arranque automático | Abrirse sola al encender el aparato | ✅ Hecha y probada en Raspberry Pi 4 (pendiente en Fire TV) |
-| 5. Entrega | Git (5.1), ícono y banner de marca (5.2), versión (5.3), APK firmada (5.4), descarga con R2 + código de Downloader (5.5), guía de instalación (5.6) | 🔄 En curso: 5.1–5.4 hechas (APK 1.0.0 firmada, probada en Pi y Fire TV). 5.5 pospuesta: por ahora la APK se reparte desde Google Drive. Falta 5.6 |
+| 5. Entrega | Git (5.1), ícono y banner de marca (5.2), versión (5.3), APK firmada (5.4), descarga con R2 + código de Downloader (5.5), guía de instalación (5.6) | 🔄 En curso: 5.1–5.4 hechas (APK 1.0.0 firmada, probada en Pi y Fire TV). 5.5 pospuesta: por ahora la APK se reparte desde Google Drive. 5.6 hecha (falta poner el código de descarga real en lugar de `XXXXX`) |
 
 ## 4. Requisitos
 
@@ -268,6 +270,9 @@ Cuando el Fire TV está conectado, aparece en la lista de dispositivos de Androi
 ```
 menufoto-tv-android/
 ├── README.md                  ← este archivo
+├── INSTALACION-CLIENTE.md     ← guía para el cliente (solo control remoto, trato de usted)
+├── INSTALACION-TECNICO.md     ← guía para el técnico (ADB, permisos, checklist en el local)
+├── keystore.properties.example ← plantilla de la firma (la copia real NO va a git)
 ├── CLAUDE.md                  ← memoria del proyecto para Claude Code
 ├── marca/                    ← logo original, ícono 1024×1024 y banner 320×180 (fuentes de la marca)
 └── app/src/main/
@@ -338,7 +343,7 @@ menufoto-tv-android/
 ## 12. Ideas a futuro
 
 - Configurar la dirección escaneando un **código QR** con el móvil, o con un **código corto**, en lugar de escribirla con el control remoto.
-- Banner y ícono con la marca de MenuFoto (fase 5).
+- Permiso de arranque en Fire TV **sin laptop**, con una app de ADB en un móvil Android. Sin probar (ver INSTALACION-TECNICO.md §9).
 - Modo **"pantalla de inicio"** (HOME) para cajas genéricas y la Raspberry Pi: el aparato arranca directamente en MenuFoto TV, sin depender del permiso. No sirve en Fire TV (Amazon no deja cambiar su Inicio). *Descartado por ahora (decisión de Richard, 2026-12-16).*
 - Abrir automáticamente el ajuste "Mostrar sobre otras apps" al guardar la dirección por primera vez (hoy se hace con el botón de la sección Arranque automático). *Descartado por ahora (decisión de Richard, 2026-12-16).*
 
