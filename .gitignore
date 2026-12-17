@@ -1,0 +1,25 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Llaves de firma y sus contraseñas: NUNCA al repositorio
+*.jks
+*.keystore
+keystore.properties
+
+# APK y bundles generados (se publican en R2, no en git)
+*.apk
+*.aab
+/app/release

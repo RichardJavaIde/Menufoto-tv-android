@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">MenuFoto TV</string>
+
+    <!-- Pantalla de configuración -->
+    <string name="setup_title">Configurar MenuFoto TV</string>
+    <string name="setup_description">Escribe la dirección de la pantalla tal como aparece en el panel de MenuFoto (sección TV). Ejemplo: https://mirestaurante.com/tv/pantalla-1</string>
+    <string name="setup_hint">https://…/tv/…</string>
+    <string name="setup_save">Guardar y abrir</string>
+    <string name="setup_cancel">Cancelar</string>
+    <string name="setup_version">Versión %1$s</string>
+
+    <!-- Errores de validación -->
+    <string name="error_empty">Escribe la dirección de la pantalla.</string>
+    <string name="error_https">La dirección debe empezar por https://</string>
+    <string name="error_host">La dirección no tiene un dominio válido (por ejemplo: mirestaurante.com).</string>
+    <string name="error_path">La dirección debe tener el formato https://…/tv/… (por ejemplo: https://mirestaurante.com/tv/pantalla-1).</string>
+
+    <!-- Avisos sobre la pantalla de TV (fase 3) -->
+    <string name="status_offline">Sin conexión con MenuFoto.\nReintentando cada 15 segundos…</string>
+    <string name="status_old_webview">Este aparato tiene un navegador interno demasiado antiguo (versión %1$d).\nMenuFoto TV necesita la versión %2$d o superior.\nActualiza «Android System WebView» o usa otro aparato.</string>
+
+    <!-- Arranque automático (fase 4) -->
+    <string name="autostart_title">Arranque automático</string>
+    <string name="autostart_on">Activado: la app se abrirá sola al encender el aparato.</string>
+    <string name="autostart_off">Desactivado: falta el permiso «Mostrar sobre otras apps». Pulsa el botón y activa MenuFoto TV en la lista.</string>
+    <string name="autostart_button">Activar arranque automático</string>
+    <string name="autostart_adb">Este aparato no permite activarlo desde aquí. Desde una PC con ADB, ejecuta:\nadb shell appops set menufoto.tv SYSTEM_ALERT_WINDOW allow</string>
+</resources>

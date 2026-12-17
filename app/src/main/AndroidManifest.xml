@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Necesario para cargar la pantalla de MenuFoto desde el servidor -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Arranque automático: recibir el aviso "terminó de encender" -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- "Mostrar sobre otras apps": en Android 10+ es lo que permite abrir la app al encender -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- "required=false": la app se instala también en aparatos sin pantalla táctil (TV)
+         y en aparatos que no son TV (cajas genéricas, tablets). -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:banner="@drawable/banner"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MenuFotoTV">
+
+        <!-- configChanges: si cambia el tamaño u orientación, NO se recrea la pantalla
+             (así el WebView no recarga la página). -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape">
+            <!-- singleTask: si la app ya está abierta (p. ej. por el arranque automático)
+                 y alguien la abre desde el menú, no se crea una segunda copia. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <!-- LAUNCHER: menú de apps de Android normal (cajas, tablets) -->
+                <category android:name="android.intent.category.LAUNCHER" />
+                <!-- LEANBACK_LAUNCHER: menú de apps de Android TV y Fire TV -->
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Configuración de la dirección. exported=false: solo la abre la propia app.
+             adjustResize: el teclado en pantalla no tapa el campo de texto. -->
+        <activity
+            android:name=".SetupActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Arranque automático. exported=true para recibir el aviso del sistema;
+             BOOT_COMPLETED es un aviso protegido: ninguna otra app puede enviarlo. -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
